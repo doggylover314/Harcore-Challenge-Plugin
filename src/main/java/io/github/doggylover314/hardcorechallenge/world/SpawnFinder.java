@@ -193,7 +193,7 @@ final class SpawnFinder {
         Set<Biome> water = new HashSet<>();
         for (TagKey<Biome> tag : List.of(BiomeTagKeys.IS_OCEAN, BiomeTagKeys.IS_DEEP_OCEAN, BiomeTagKeys.IS_RIVER)) {
             if (registry.hasTag(tag)) {
-                water.addAll(registry.getTagValues(tag));
+                water.addAll(registry.getTag(tag).resolve());
             }
         }
         return water;
